@@ -104,6 +104,7 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -115,6 +116,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 /* ========================================
@@ -323,6 +325,13 @@ img {
   font-size: var(--text-base);
 }
 
+@media (max-width: 480px) {
+  .btn-lg {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--text-sm);
+  }
+}
+
 .btn-block {
   width: 100%;
 }
@@ -522,6 +531,7 @@ img {
 
 .comparison-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
@@ -566,6 +576,27 @@ img {
   font-weight: 600;
   color: var(--color-text);
   text-align: right;
+}
+
+@media (max-width: 480px) {
+  .comparison-card {
+    padding: var(--space-md);
+  }
+
+  .comparison-card-title,
+  .comparison-card-price {
+    font-size: var(--text-base);
+  }
+
+  .comparison-card-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .comparison-card-value {
+    text-align: left;
+  }
 }
 
 /* ========================================
@@ -644,6 +675,13 @@ img {
   color: var(--color-text);
   line-height: var(--leading-relaxed);
   font-size: var(--text-base);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.prose pre {
+  max-width: 100%;
 }
 
 .prose > *:first-child {
@@ -712,6 +750,33 @@ img {
   margin: var(--space-2xl) 0;
 }
 
+.prose-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: var(--space-lg) 0;
+  background: var(--color-bg-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.prose-table-wrap table {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.prose-table-wrap th {
+  white-space: nowrap;
+}
+
+.prose-table-wrap td {
+  min-width: 100px;
+}
+
 .prose table {
   width: 100%;
   border-collapse: collapse;
@@ -721,6 +786,15 @@ img {
   border-radius: var(--radius-md);
   overflow: hidden;
   font-size: var(--text-sm);
+}
+
+@media (max-width: 768px) {
+  .prose > table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
 }
 
 .prose th,

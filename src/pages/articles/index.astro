@@ -9,70 +9,16 @@ const entries = (await getCollection('articles', ({ data }) => !data.draft)).sor
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
 );
 
-// 既存Gemini静的記事（ai-cost-hack-labテーマ時のみ補助表示）
-const legacyArticles =
-  siteConfig.id === 'ai-cost-hack-lab'
-    ? [
-        {
-          title: 'Google AI Pro / Ultra / 無料版 徹底比較と選び方',
-          description:
-            '3つのプランの料金・機能・モデル性能を実測値ベースで比較。あなたの用途に最適なプランが3分でわかります。',
-          href: '/articles/gemini-plans-comparison/',
-          category: 'プラン比較',
-          categorySlug: 'plans',
-          categoryColor: 'primary' as const,
-          updatedDate: '2025-01-15',
-          readTime: '12分',
-        },
-        {
-          title: 'Google AI Studio無料枠・APIキー活用とコスト最適化ガイド',
-          description:
-            '日1,500リクエストの無料枠を最大限活用する設定術、Function Calling実装例、本番移行時のコスト試算まで。',
-          href: '/articles/gemini-api-free-tier/',
-          category: 'API・コスト最適化',
-          categorySlug: 'api',
-          categoryColor: 'secondary' as const,
-          updatedDate: '2025-01-12',
-          readTime: '15分',
-        },
-        {
-          title: 'NotebookLMとGemini連携による情報整理・学習時短術',
-          description:
-            '音声概要生成、クロスリファレンス検索、学習ガイド自動作成など、NotebookLMの実践ワークフローを完全解説。',
-          href: '/articles/notebooklm-workflow/',
-          category: '情報整理・学習',
-          categorySlug: 'notebooklm',
-          categoryColor: 'success' as const,
-          updatedDate: '2025-01-10',
-          readTime: '18分',
-        },
-        {
-          title: 'GeminiとClaude Codeの使い分け・開発ワークフロー比較',
-          description:
-            '実務開発で両方を併用してわかった、得意分野の棲み分け。コード生成・リファクタ・デバッグ・設計の実測比較。',
-          href: '/articles/gemini-vs-claude-coding/',
-          category: 'AI開発ツール比較',
-          categorySlug: 'coding',
-          categoryColor: 'warning' as const,
-          updatedDate: '2025-01-08',
-          readTime: '20分',
-        },
-      ]
-    : [];
-
-const allArticles = [
-  ...entries.map((entry) => ({
-    title: entry.data.title,
-    description: entry.data.description,
-    href: `/articles/${entry.id}/`,
-    category: entry.data.category,
-    categorySlug: entry.data.categorySlug,
-    categoryColor: entry.data.categoryColor,
-    updatedDate: (entry.data.updatedDate || entry.data.pubDate).toISOString().slice(0, 10),
-    readTime: entry.data.readTime,
-  })),
-  ...legacyArticles,
-];
+const allArticles = entries.map((entry) => ({
+  title: entry.data.title,
+  description: entry.data.description,
+  href: `/articles/${entry.id}/`,
+  category: entry.data.category,
+  categorySlug: entry.data.categorySlug,
+  categoryColor: entry.data.categoryColor,
+  updatedDate: (entry.data.updatedDate || entry.data.pubDate).toISOString().slice(0, 10),
+  readTime: entry.data.readTime,
+}));
 
 const breadcrumbs = [
   { name: 'ホーム', href: '/' },
@@ -101,6 +47,13 @@ const breadcrumbs = [
 
   <section class="articles-main section" aria-label="記事絞り込みと一覧">
     <div class="container">
+      <aside class="articles-pr-notice" aria-label="広告表記">
+        <span class="pr-badge">PR</span>
+        <p>
+          <strong>{siteConfig.prDisclosure.shortLabel}</strong>：{siteConfig.prDisclosure.bannerText}
+        </p>
+      </aside>
+
       <!-- カテゴリフィルタ -->
       <div class="category-filter" aria-label="カテゴリで絞り込み">
         <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">すべて</button>
@@ -183,6 +136,36 @@ const breadcrumbs = [
 
   .articles-main {
     background: var(--color-bg);
+  }
+
+  .articles-pr-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+
+  .articles-pr-notice .pr-badge {
+    display: inline-block;
+    flex-shrink: 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-alt);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .articles-pr-notice p {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: var(--leading-normal);
   }
 
   .category-filter {

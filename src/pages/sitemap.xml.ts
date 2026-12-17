@@ -26,17 +26,10 @@ export const GET: APIRoute = async () => {
     { loc: `${baseUrl}/`, lastmod: nowIso, changefreq: 'daily', priority: '1.0' },
     { loc: `${baseUrl}/articles/`, lastmod: nowIso, changefreq: 'weekly', priority: '0.9' },
     { loc: `${baseUrl}/about/`, lastmod: nowIso, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${baseUrl}/privacy/`, lastmod: nowIso, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${baseUrl}/disclaimer/`, lastmod: nowIso, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${baseUrl}/contact/`, lastmod: nowIso, changefreq: 'monthly', priority: '0.5' },
   ];
-
-  // 既存静的記事ページ（ルートが実在するためサイトマップにも収録）
-  const legacyArticleSlugs = [];
-
-  const legacyEntries: SitemapEntry[] = legacyArticleSlugs.map((item) => ({
-    loc: `${baseUrl}/articles/${item.slug}/`,
-    lastmod: item.lastmod,
-    changefreq: 'monthly',
-    priority: '0.8',
-  }));
 
   const collectionArticles = await getCollection('articles', ({ data }) => !data.draft);
   const articleEntries: SitemapEntry[] = collectionArticles.map((entry) => {
@@ -49,7 +42,7 @@ export const GET: APIRoute = async () => {
     };
   });
 
-  const allEntries = [...staticPages, ...articleEntries, ...legacyEntries];
+  const allEntries = [...staticPages, ...articleEntries];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

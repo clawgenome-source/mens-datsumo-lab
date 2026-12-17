@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# 各サイトへ複製後は実際のドメインへ書き換えてください
-Sitemap: https://mens-datsumo-lab.example.com/sitemap.xml
+Sitemap: https://mens-datsumo-lab.pages.dev/sitemap.xml

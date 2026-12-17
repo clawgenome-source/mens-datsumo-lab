@@ -10,6 +10,7 @@ const { hero } = siteConfig;
     <div class="hero-content">
       <div class="hero-badge animate-fade-in-up">
         <span class="badge badge-primary">{hero.badge}</span>
+        <span class="badge badge-secondary">{siteConfig.prDisclosure.shortLabel}</span>
       </div>
 
       <h1 id="hero-title" class="hero-title animate-fade-in-up delay-1">
@@ -64,6 +65,9 @@ const { hero } = siteConfig;
           </div>
         ))}
       </div>
+      <p class="hero-disclaimer">
+        ※記載の金額・回数は実体験および参考情報に基づく目安です。料金・キャンペーン・施術内容は変動するため、最新情報は必ず各公式サイトをご確認ください。効果・痛みには個人差があります。
+      </p>
     </div>
   </div>
 </section>
@@ -101,7 +105,10 @@ const { hero } = siteConfig;
   }
 
   .hero-badge {
-    display: inline-block;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
     margin-bottom: var(--space-lg);
   }
 
@@ -307,5 +314,39 @@ const { hero } = siteConfig;
 
   .hero-card.free li::before {
     background: var(--color-success);
+  }
+
+  .hero-disclaimer {
+    margin-top: var(--space-md);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+
+    .hero-actions {
+      flex-direction: column;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+    }
+
+    .hero-card .price {
+      font-size: var(--text-xl);
+    }
   }
 </style>

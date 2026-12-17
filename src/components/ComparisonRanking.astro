@@ -109,7 +109,7 @@ const headingId = `${instanceId}-title`;
           </div>
 
           <!-- モバイル用カード表示 -->
-          <div class="comparison-cards" aria-hidden="true">
+          <div class="comparison-cards">
             {tab.columns.map((col, colIdx) => (
               <div class="comparison-card">
                 <div class="comparison-card-header">
@@ -135,6 +135,10 @@ const headingId = `${instanceId}-title`;
               </div>
             ))}
           </div>
+
+          <p class="ranking-disclaimer">
+            ※掲載している料金・回数・仕様は執筆時点の目安です。料金・キャンペーン・施術内容は変動するため、最新情報は必ず各公式サイトをご確認ください。効果・痛みには個人差があります。
+          </p>
 
           {tab.cta && (
             <div class="ranking-cta">
@@ -256,6 +260,14 @@ const headingId = `${instanceId}-title`;
     margin-top: var(--space-xl);
     padding-top: var(--space-xl);
     border-top: 1px solid var(--color-border);
+  }
+
+  .ranking-disclaimer {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    margin-top: var(--space-md);
+    margin-bottom: 0;
   }
 
   @media (max-width: 640px) {

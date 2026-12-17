@@ -75,7 +75,13 @@ const snsEntries = [
             </div>
             <div class="operator-info">
               <h3>連絡先</h3>
-              <p><a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a></p>
+              <p>
+                {siteConfig.author.email ? (
+                  <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
+                ) : (
+                  <a href="/contact/">お問い合わせページよりご連絡ください</a>
+                )}
+              </p>
             </div>
             <div class="operator-info">
               <h3>設立 / 所在地</h3>
@@ -96,9 +102,10 @@ const snsEntries = [
           <h2>サイトのミッション・編集方針</h2>
           <p>{siteConfig.description}</p>
           <ol>
-            <li><strong>実測・一次情報主義</strong>：カタログスペックや宣伝文句だけでなく、実機検証・請求明細・実体験に基づいた一次情報を重視します。</li>
-            <li><strong>デメリットの明記</strong>：紹介する製品やサービスに制限・注意点・向かないケースがある場合は、隠さず明記します。</li>
-            <li><strong>中立性と透明性</strong>：アフィリエイト報酬の有無や単価でランキング順位を操作せず、読者の意思決定に役立つ基準で評価します。</li>
+            <li><strong>実体験・一次情報主義</strong>：広告文句やカタログスペックだけでなく、15年間にわたるセルフケア・医療レーザー脱毛の実体験に基づいた一次情報を重視します。</li>
+            <li><strong>医療とエステ・家庭用の区別の徹底</strong>：医療機関で行う医療レーザー脱毛と、エステ・サロン脱毛や家庭用光美容器（一時的な抑毛・除毛ケア）の仕組みや位置づけの違いを明確に区別して記載します。</li>
+            <li><strong>デメリット・個人差の明記</strong>：痛み・赤み・毛嚢炎・硬毛化等のリスクや、効果・必要回数の個人差、費用面の注意点を隠さず明記します。</li>
+            <li><strong>法令遵守と透明性</strong>：薬機法・景品表示法（ステマ規制含む）・医療広告ガイドラインの趣旨を尊重し、根拠のない断定や誇大表現を行わない方針で運営しています。</li>
           </ol>
         </section>
 
@@ -106,8 +113,9 @@ const snsEntries = [
           <h2>免責事項</h2>
           <p>{siteConfig.prDisclosure.footerDisclaimer}</p>
           <p>
-            当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますので、最終的な契約・購入・作業等のご判断は読者様ご自身の責任にてお願いいたします。
+            当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますので、最終的な契約・購入・施術等のご判断は読者様ご自身の責任にてお願いいたします。
           </p>
+          <p><a href="/disclaimer/">免責事項の全文ページを見る →</a></p>
         </section>
 
         <section id="privacy" class="about-section">
@@ -115,6 +123,7 @@ const snsEntries = [
           <p>
             当サイトでは、アクセス解析および広告配信の最適化のためにCookie（クッキー）を使用する場合があります。Cookieにより収集される情報には、個人を特定できる氏名・住所・電話番号等は含まれません。ブラウザの設定によりCookieを無効化することが可能です。
           </p>
+          <p><a href="/privacy/">プライバシーポリシーの全文ページを見る →</a></p>
         </section>
 
         <section id="advertising" class="about-section">
@@ -131,12 +140,17 @@ const snsEntries = [
         </section>
 
         <section id="contact" class="about-section">
-          <h2>お問い合わせ・SNS</h2>
-          <p>記事内容の誤りのご指摘、掲載のご相談、取材依頼等は下記メールアドレスまでご連絡ください。</p>
+          <h2>お問い合わせ</h2>
+          <p>記事内容の誤りのご指摘、掲載に関するご相談、権利表記等のご連絡はお問い合わせページより受け付けております。</p>
           <p>
-            <strong>メール：</strong>
-            <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
+            <a href="/contact/" class="btn btn-outline btn-sm">お問い合わせページへ進む</a>
           </p>
+          {siteConfig.author.email && (
+            <p>
+              <strong>メール：</strong>
+              <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
+            </p>
+          )}
 
           {snsEntries.length > 0 && (
             <>

@@ -43,11 +43,14 @@ const {
   noindex = false,
 } = Astro.props;
 
+const resolvedOgImage = ogImage && ogImage.trim() ? ogImage.trim() : siteConfig.ogImage;
+const resolvedAuthorName = authorName && authorName.trim() ? authorName.trim() : siteConfig.author.name;
+
 const normalizedPath = currentPath.startsWith('/') ? currentPath : `/${currentPath}`;
 const pageUrl = canonicalURL || new URL(normalizedPath, siteConfig.siteUrl).toString();
-const ogImageUrl = ogImage.startsWith('http')
-  ? ogImage
-  : new URL(ogImage.startsWith('/') ? ogImage : `/${ogImage}`, siteConfig.siteUrl).toString();
+const ogImageUrl = resolvedOgImage.startsWith('http')
+  ? resolvedOgImage
+  : new URL(resolvedOgImage.startsWith('/') ? resolvedOgImage : `/${resolvedOgImage}`, siteConfig.siteUrl).toString();
 
 const pageTitle =
   title === siteConfig.siteName || title.includes(siteConfig.siteName)
@@ -103,7 +106,7 @@ const blogPostingSchema =
         inLanguage: 'ja',
         author: {
           '@type': 'Person',
-          name: authorName,
+          name: resolvedAuthorName,
         },
         publisher: {
           '@type': 'Organization',
@@ -153,6 +156,8 @@ const blogPostingSchema =
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content={siteConfig.siteName} />
     <meta property="og:locale" content="ja_JP" />
     {type === 'article' && publishedIso && (

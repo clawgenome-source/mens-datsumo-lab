@@ -5,7 +5,6 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import ComparisonRanking from '../components/ComparisonRanking.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import QuickDiagnosis from '../components/QuickDiagnosis.astro';
 import { siteConfig } from '../config/site.config';
 
 const collectionArticles = (await getCollection('articles', ({ data }) => !data.draft))
@@ -59,8 +58,6 @@ const formatDate = (d: Date) => d.toISOString().slice(0, 10);
     </div>
   </section>
 
-  {siteConfig.id === 'ai-cost-hack-lab' && <QuickDiagnosis />}
-
   <!-- 編集ポリシー・PR表記サマリー -->
   <section class="policy-section section" aria-labelledby="policy-title">
     <div class="container">
@@ -70,7 +67,11 @@ const formatDate = (d: Date) => d.toISOString().slice(0, 10);
         <p class="policy-desc">{siteConfig.prDisclosure.bannerText}</p>
         <div class="policy-author">
           <span>運営・執筆: <strong>{siteConfig.author.name}</strong></span>
-          <a href="/about/" class="btn btn-outline btn-sm">運営者情報・免責事項を見る</a>
+          <div class="policy-links">
+            <a href="/about/" class="btn btn-outline btn-sm">運営者情報を見る</a>
+            <a href="/disclaimer/" class="btn btn-secondary btn-sm">免責事項</a>
+            <a href="/privacy/" class="btn btn-secondary btn-sm">プライバシーポリシー</a>
+          </div>
         </div>
       </div>
     </div>
@@ -126,6 +127,13 @@ const formatDate = (d: Date) => d.toISOString().slice(0, 10);
     border-top: 1px solid var(--color-border);
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
+  }
+
+  .policy-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
   }
 
   @media (max-width: 640px) {

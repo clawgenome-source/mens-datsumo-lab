@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <defs>
     <linearGradient id="faviconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6b5bff"/>
-      <stop offset="50%" stop-color="#a855f7"/>
-      <stop offset="100%" stop-color="#ec4899"/>
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="55%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
     </linearGradient>
   </defs>
   <path d="M16 2L4 10v12l12 8 12-8V10L16 2z" fill="url(#faviconGradient)"/>
-  <path d="M16 6l8 4.5v11l-8 5.5-8-5.5v-11L16 6z" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-  <circle cx="16" cy="16" r="4" fill="rgba(255,255,255,0.2)"/>
+  <path d="M16 6l8 4.5v11l-8 5.5-8-5.5v-11L16 6z" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+  <circle cx="16" cy="16" r="4" fill="rgba(255,255,255,0.25)"/>
 </svg>

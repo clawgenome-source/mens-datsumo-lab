@@ -1,0 +1,250 @@
+---
+// src/pages/contact/index.astro - お問い合わせページ（Googleフォーム差し込み対応）
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../config/site.config';
+
+/**
+ * GoogleフォームのURL（公開後にこちらへ差し込んでください）
+ * 例: 'https://docs.google.com/forms/d/e/XXXXXXXXXX/viewform?embedded=true'
+ */
+const GOOGLE_FORM_URL = '';
+
+const hasGoogleForm = GOOGLE_FORM_URL.trim().length > 0;
+const formOpenUrl = hasGoogleForm
+  ? GOOGLE_FORM_URL.replace('?embedded=true', '').replace('&embedded=true', '')
+  : '';
+
+const breadcrumbs = [
+  { name: 'ホーム', href: '/' },
+  { name: 'お問い合わせ', href: '/contact/' },
+];
+---
+
+<Layout
+  title="お問い合わせ"
+  currentPath="/contact/"
+  description={`${siteConfig.siteName}へのお問い合わせ窓口ページです。記事内容の修正依頼、掲載に関するご相談などを受け付けています。`}
+  breadcrumbs={breadcrumbs}
+>
+  <article class="contact-page">
+    <header class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol>
+            <li><a href="/">ホーム</a></li>
+            <li aria-current="page">お問い合わせ</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">お問い合わせ</h1>
+        <p class="page-description">
+          {siteConfig.siteName}に関するご連絡・記事内容の修正依頼・著作権等のご相談はこちらからお願いいたします。
+        </p>
+      </div>
+    </header>
+
+    <div class="contact-body">
+      <div class="container">
+        <section class="contact-section">
+          <h2>お問い合わせフォーム</h2>
+
+          {hasGoogleForm ? (
+            <div class="form-embed-wrap">
+              <div class="form-frame-box">
+                <iframe
+                  src={GOOGLE_FORM_URL}
+                  title={`${siteConfig.siteName} お問い合わせフォーム`}
+                  loading="lazy"
+                  class="google-form-iframe"
+                >
+                  読み込んでいます…
+                </iframe>
+              </div>
+              <p class="form-fallback-note">
+                フォームが表示されない場合は、
+                <a href={formOpenUrl} target="_blank" rel="noopener noreferrer">別タブでお問い合わせフォームを開く</a>
+                から送信してください。
+              </p>
+            </div>
+          ) : (
+            <div class="form-standby-box" role="region" aria-label="お問い合わせ窓口のご案内">
+              <p class="standby-lead">
+                現在、お問い合わせフォーム（Googleフォーム）の設置準備を進めております。
+              </p>
+              <p>
+                記事内容の誤りのご指摘や掲載に関するご相談窓口は、準備が整い次第こちらのページに公開いたします。ご不便をおかけいたしますが、今しばらくお待ちください。
+              </p>
+            </div>
+          )}
+        </section>
+
+        <section class="contact-section">
+          <h2>お問い合わせにあたってのご注意</h2>
+          <ul>
+            <li>
+              <strong>受付対象</strong>：当サイト記事の誤字脱字・事実誤認のご指摘、著作権・肖像権に関するご連絡、広告掲載や運営に関するお問い合わせ。
+            </li>
+            <li>
+              <strong>ご回答できない内容</strong>：個別の医療相談・症状の診断、各クリニックや販売店の予約・解約・返金手続きの代行、個別の製品サポート等はお受けできません。各医療機関・販売事業者・メーカーへ直接お問い合わせください。
+            </li>
+            <li>
+              <strong>個人情報の取り扱い</strong>：お預かりした情報は回答および必要なご連絡のみに使用いたします。詳細は<a href="/privacy/">プライバシーポリシー</a>をご確認ください。
+            </li>
+          </ul>
+          <p class="related-links">
+            関連ページ：<a href="/about/">運営者情報</a> / <a href="/privacy/">プライバシーポリシー</a> / <a href="/disclaimer/">免責事項</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .contact-page {
+    background: var(--color-bg);
+  }
+
+  .page-header {
+    background: var(--color-bg-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+
+  .breadcrumb {
+    margin-bottom: var(--space-lg);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-secondary);
+  }
+
+  .breadcrumb li[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  .page-title {
+    font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
+    font-weight: 800;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-description {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    max-width: 720px;
+  }
+
+  .contact-body {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+  }
+
+  .contact-body .container {
+    max-width: 820px;
+  }
+
+  .contact-section {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .contact-section h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-primary);
+  }
+
+  .form-frame-box {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-bg-alt);
+  }
+
+  .google-form-iframe {
+    display: block;
+    width: 100%;
+    min-height: 680px;
+    border: 0;
+  }
+
+  .form-fallback-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+    margin-bottom: 0;
+  }
+
+  .form-standby-box {
+    padding: var(--space-xl);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+  }
+
+  .standby-lead {
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+  }
+
+  .form-standby-box p:last-child {
+    margin-bottom: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .contact-section ul {
+    margin: var(--space-md) 0;
+    padding-left: var(--space-xl);
+    color: var(--color-text-secondary);
+  }
+
+  .contact-section li {
+    margin-bottom: var(--space-sm);
+  }
+
+  .related-links {
+    margin-top: var(--space-lg);
+    margin-bottom: 0;
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .contact-section {
+      padding: var(--space-lg);
+    }
+
+    .form-standby-box {
+      padding: var(--space-md);
+    }
+
+    .google-form-iframe {
+      min-height: 540px;
+    }
+  }
+</style>

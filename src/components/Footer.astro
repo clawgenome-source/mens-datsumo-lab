@@ -27,6 +27,7 @@ const footerLinks = {
     { href: '/', label: 'ホーム' },
     { href: '/articles/', label: '検証記事一覧' },
     { href: '/about/', label: '運営者情報' },
+    { href: '/contact/', label: 'お問い合わせ' },
     { href: '/sitemap.xml', label: 'サイトマップ' },
   ],
   articles:
@@ -34,12 +35,15 @@ const footerLinks = {
       ? latestArticleLinks
       : [{ href: '/articles/', label: 'すべての記事を見る' }],
   legal: [
-    { href: '/about/#privacy', label: 'プライバシーポリシー' },
-    { href: '/about/#disclaimer', label: '免責事項' },
-    { href: '/about/#advertising', label: '広告・アフィリエイト表記' },
+    { href: '/about/', label: '運営者情報・PR表記' },
+    { href: '/privacy/', label: 'プライバシーポリシー' },
+    { href: '/disclaimer/', label: '免責事項' },
+    { href: '/contact/', label: 'お問い合わせ' },
   ],
   external: [...siteConfig.footerLinks.external, ...snsLinks],
 };
+
+const externalSectionHeading = snsLinks.length > 0 ? '公式・SNS' : '参考・公的機関';
 ---
 
 <footer class="site-footer" role="contentinfo">
@@ -95,8 +99,8 @@ const footerLinks = {
         </ul>
       </nav>
 
-      <nav class="footer-nav" aria-label="公式リンク・SNS">
-        <h3 class="footer-heading">公式・SNS</h3>
+      <nav class="footer-nav" aria-label="参考リンク・公的機関">
+        <h3 class="footer-heading">{externalSectionHeading}</h3>
         <ul class="footer-list" role="list">
           {footerLinks.external.map((link) => (
             <li>
@@ -140,7 +144,7 @@ const footerLinks = {
 
   @media (min-width: 640px) {
     .footer-grid {
-      grid-template-columns: 1.5fr repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 
